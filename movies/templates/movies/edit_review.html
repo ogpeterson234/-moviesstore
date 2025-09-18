@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-6 mx-auto">
+            <h2>Edit Review for "{{ movie.name }}"</h2>
+            <hr>
+            <form method="POST">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="comment" class="form-label">Comment:</label>
+                    <textarea name="comment" id="comment" rows="4" class="form-control" required>{{ review.comment }}</textarea>
+                </div>
+                <button type="submit" class="btn btn-dark">Update Review</button>
+                <a href="{% url 'movies:show' movie.id %}" class="btn btn-secondary ms-2">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock content %}
